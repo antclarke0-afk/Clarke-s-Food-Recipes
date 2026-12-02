@@ -3,5 +3,6 @@
   {%- if r.image contains "://" -%}{%- assign src = r.image -%}{%- else -%}{%- assign src = r.image | relative_url -%}{%- endif -%}
   <img src="{{ src }}" alt="{{ r.image_alt | default: r.title }}" loading="{{ include.loading | default: 'lazy' }}" decoding="async">
 {%- else -%}
-  <div class="photo-placeholder tint-{{ r.category | slugify | default: 'default' }}">{% include illustration.html name=r.category %}</div>
+  {%- assign drawing = r.illustration | default: r.category -%}
+  <div class="photo-placeholder tint-{{ r.category | slugify | default: 'default' }}">{% include illustration.html name=drawing %}</div>
 {%- endif -%}

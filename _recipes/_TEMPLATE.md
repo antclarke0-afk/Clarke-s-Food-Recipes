@@ -12,8 +12,13 @@ title: Chicken tikka masala
 category: Dinner
 
 # Upload the photo to images/recipes/ and put its path here, or paste a full web address.
-# Leave it out to show a plain placeholder.
+# Leave it out to show a drawing for the category instead.
 image: /images/recipes/chicken-tikka-masala.jpg
+
+# Optional: which drawing to show when there's no photo. Defaults to the category's.
+# Choices: breakfast, lunch, dinner, rice-bowl, soups, salads, sides, baking,
+# desserts, snacks, drinks, sauces
+# illustration: rice-bowl
 
 # One short sentence, shown under the title on the recipe page (optional)
 description: A rich, mildly spiced curry that's even better the next day.
