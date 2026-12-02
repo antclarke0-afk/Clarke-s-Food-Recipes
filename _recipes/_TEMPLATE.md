@@ -16,7 +16,7 @@ category: Dinner
 image: /images/recipes/chicken-tikka-masala.jpg
 
 # Optional: which drawing to show when there's no photo. Defaults to the category's.
-# Choices: breakfast, lunch, dinner, rice-bowl, soups, salads, sides, baking,
+# Choices: breakfast, lunch, dinner, pasta, rice-bowl, soups, salads, sides, baking,
 # desserts, snacks, drinks, sauces
 # illustration: rice-bowl
 
