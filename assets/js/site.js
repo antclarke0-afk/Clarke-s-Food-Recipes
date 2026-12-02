@@ -20,6 +20,33 @@
     }
   });
 
+  // ---------- Recipe version switch (recipe pages) ----------
+  var recipe = document.querySelector('.recipe[data-current]');
+  if (recipe) {
+    var versionButtons = Array.prototype.slice.call(recipe.querySelectorAll('[data-version-button]'));
+    var ids = versionButtons.map(function (b) { return b.dataset.versionButton; });
+
+    var showVersion = function (id, remember) {
+      if (ids.indexOf(id) === -1) return;
+      recipe.dataset.current = id;
+      versionButtons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.versionButton === id));
+      });
+      if (remember) {
+        var p = new URLSearchParams(window.location.search);
+        if (id === ids[0]) p.delete('version'); else p.set('version', id);
+        var qs = p.toString();
+        history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+      }
+    };
+
+    versionButtons.forEach(function (b) {
+      b.addEventListener('click', function () { showVersion(b.dataset.versionButton, true); });
+    });
+    var wanted = new URLSearchParams(window.location.search).get('version');
+    if (wanted) showVersion(wanted, false);
+  }
+
   // ---------- Collapsible category sidebar ----------
   var toggle = document.getElementById('sidebar-toggle');
   var KEY = 'cfr-sidebar-collapsed';

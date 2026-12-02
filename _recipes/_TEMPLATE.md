@@ -32,6 +32,28 @@ cook_time: 40 min
 
 # Optional extra search words
 tags: [curry, freezer friendly]
+
+# OPTIONAL: two or more versions of the same recipe, with a switch on the recipe page.
+# Delete this whole "versions" block if the recipe has only one version.
+# Each version needs a short id (no spaces). calories, description and
+# main_ingredients are optional and replace the ones above for that version.
+# In the recipe text below, wrap anything that belongs to one version like this
+# (keep the blank lines):
+#
+#   <div markdown="1" data-version="mild">
+#   - 1 tsp curry powder
+#   </div>
+#
+# or, inside a sentence: <span data-version="hot">add the chillies</span>
+# Anything not wrapped is shown for every version.
+versions:
+  - id: mild
+    name: Mild
+    calories: 600
+  - id: hot
+    name: Extra hot
+    description: With fresh chillies and a lot more garam masala.
+    calories: 610
 ---
 
 ## Ingredients

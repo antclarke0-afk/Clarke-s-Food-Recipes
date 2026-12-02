@@ -15,6 +15,15 @@ A number of my chosen food recipes, published at
 
 All of this works on github.com or in the GitHub mobile app.
 
+## Recipes with more than one version
+
+A recipe can have versions (for example two different marinades), with a switch on the
+recipe page to flip between them. List them under `versions:` at the top of the file,
+then wrap the parts that differ in `<div markdown="1" data-version="id">…</div>` or
+`<span data-version="id">…</span>`. The template explains it, and
+[`paprika-chicken-spring-onion-rice.md`](_recipes/paprika-chicken-spring-onion-rice.md)
+is a working example.
+
 ## Changing categories
 
 Edit [`_data/categories.yml`](_data/categories.yml). The sidebar shows them in that order.

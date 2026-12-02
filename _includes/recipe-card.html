@@ -1,5 +1,7 @@
 {%- assign r = include.recipe -%}
-{%- capture haystack -%}{{ r.title }} {{ r.category }} {{ r.main_ingredients | join: " " }} {{ r.tags | join: " " }}{%- endcapture -%}
+{%- assign version_names = r.versions | map: "name" -%}
+{%- assign version_cals = r.versions | map: "calories" | compact | sort -%}
+{%- capture haystack -%}{{ r.title }} {{ r.category }} {{ r.main_ingredients | join: " " }} {{ r.tags | join: " " }} {{ version_names | join: " " }}{% for v in r.versions %} {{ v.main_ingredients | join: " " }}{% endfor %}{%- endcapture -%}
 <li class="card" data-category="{{ r.category | slugify }}" data-search="{{ haystack | strip_newlines | downcase | escape }}">
   <a class="card-link" href="{{ r.url | relative_url }}">
     <div class="card-photo">{% include recipe-image.html recipe=r %}</div>
@@ -11,7 +13,13 @@
       {%- endif %}
       <p class="card-facts">
         {%- if r.servings %}<span class="fact">{% include icon.html name="serves" %}Serves {{ r.servings }}</span>{% endif -%}
-        {%- if r.calories %}<span class="fact" title="Estimated calories per serving">{% include icon.html name="flame" %}{{ r.calories }} kcal<span class="fact-unit"> per serving</span></span>{% endif -%}
+        {%- if version_cals.size > 0 -%}
+          {%- if version_cals.first == version_cals.last -%}{%- assign kcal = version_cals.first -%}{%- else -%}{%- capture kcal %}{{ version_cals.first }}–{{ version_cals.last }}{% endcapture -%}{%- endif -%}
+        {%- else -%}
+          {%- assign kcal = r.calories -%}
+        {%- endif -%}
+        {%- if kcal %}<span class="fact" title="Estimated calories per serving">{% include icon.html name="flame" %}{{ kcal }} kcal<span class="fact-unit"> per serving</span></span>{% endif -%}
+        {%- if r.versions.size > 1 %}<span class="fact fact-versions">{{ r.versions.size }} versions</span>{% endif -%}
       </p>
     </div>
   </a>

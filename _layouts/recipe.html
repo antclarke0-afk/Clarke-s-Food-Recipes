@@ -2,7 +2,21 @@
 layout: default
 body_class: page-recipe
 ---
-<main id="main" class="recipe">
+{%- assign versions = page.versions -%}
+{%- if versions and versions.size > 0 -%}
+  {%- assign first_id = versions.first.id | default: versions.first.name | slugify -%}
+{%- endif -%}
+
+<main id="main" class="recipe"{% if first_id %} data-current="{{ first_id }}"{% endif %}>
+  {%- if first_id %}
+  <style>
+    {%- for v in versions %}
+    {%- assign vid = v.id | default: v.name | slugify %}
+    .recipe[data-current="{{ vid }}"] [data-version]:not([data-version~="{{ vid }}"]) { display: none; }
+    {%- endfor %}
+  </style>
+  {%- endif %}
+
   <a class="back-link" href="{{ '/' | relative_url }}">{% include icon.html name="back" %}All recipes</a>
 
   <header class="recipe-head">
@@ -12,13 +26,34 @@ body_class: page-recipe
       <a class="recipe-category" href="{{ '/' | relative_url }}?category={{ page.category | slugify }}">{{ page.category }}</a>
       {%- endif %}
       <h1 class="recipe-title">{{ page.title }}</h1>
+
       {%- if page.description %}<p class="recipe-lede">{{ page.description }}</p>{% endif %}
+
+      {%- if first_id %}
+      <div class="version-switch" role="group" aria-label="Recipe version">
+        {%- for v in versions %}
+        {%- assign vid = v.id | default: v.name | slugify %}
+        <button type="button" data-version-button="{{ vid }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ v.name | escape }}</button>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+
+      {%- for v in versions %}
+      {%- if v.description %}
+      {%- assign vid = v.id | default: v.name | slugify %}
+      <p class="version-note" data-version="{{ vid }}">{{ v.description }}</p>
+      {%- endif %}
+      {%- endfor %}
 
       <dl class="recipe-facts">
         {%- if page.servings %}
         <div class="recipe-fact"><dt>Serves</dt><dd>{% include icon.html name="serves" %}{{ page.servings }}</dd></div>
         {%- endif %}
-        {%- if page.calories %}
+        {%- assign version_cals = versions | map: "calories" | compact %}
+        {%- if version_cals.size > 0 %}
+        <div class="recipe-fact"><dt>Per serving</dt><dd>{% include icon.html name="flame" %}
+          {%- for v in versions %}{% assign vid = v.id | default: v.name | slugify %}<span data-version="{{ vid }}">{{ v.calories | default: page.calories }} kcal</span>{% endfor %} <small>estimated</small></dd></div>
+        {%- elsif page.calories %}
         <div class="recipe-fact"><dt>Per serving</dt><dd>{% include icon.html name="flame" %}{{ page.calories }} kcal <small>estimated</small></dd></div>
         {%- endif %}
         {%- if page.prep_time %}
@@ -29,12 +64,23 @@ body_class: page-recipe
         {%- endif %}
       </dl>
 
-      {%- if page.main_ingredients %}
+      {%- assign version_main = versions | map: "main_ingredients" | compact %}
+      {%- if version_main.size > 0 or page.main_ingredients %}
       <div class="recipe-main">
         <h2 class="recipe-main-title">Main ingredients</h2>
+        {%- if version_main.size > 0 %}
+          {%- for v in versions %}
+          {%- assign vid = v.id | default: v.name | slugify %}
+          {%- assign list = v.main_ingredients | default: page.main_ingredients %}
+          <ul class="chips" data-version="{{ vid }}">
+            {%- for i in list %}<li>{{ i }}</li>{% endfor %}
+          </ul>
+          {%- endfor %}
+        {%- else %}
         <ul class="chips">
           {%- for i in page.main_ingredients %}<li>{{ i }}</li>{% endfor %}
         </ul>
+        {%- endif %}
       </div>
       {%- endif %}
     </div>
