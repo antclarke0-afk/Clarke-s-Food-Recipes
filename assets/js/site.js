@@ -47,6 +47,70 @@
     if (wanted) showVersion(wanted, false);
   }
 
+  // ---------- Kitchen helpers (recipe pages) ----------
+  // Tick off ingredients as you gather them.
+  Array.prototype.slice.call(document.querySelectorAll('.recipe-ingredients ul li, .recipe-body ul li')).forEach(function (li) {
+    var label = document.createElement('label');
+    label.className = 'tick';
+    var box = document.createElement('input');
+    box.type = 'checkbox';
+    var text = document.createElement('span');
+    while (li.firstChild) text.appendChild(li.firstChild);
+    label.appendChild(box);
+    label.appendChild(text);
+    li.appendChild(label);
+    li.classList.add('has-tick');
+  });
+
+  // Tap a method step to mark it done.
+  Array.prototype.slice.call(document.querySelectorAll('.recipe .prose ol > li')).forEach(function (li) {
+    li.tabIndex = 0;
+    li.setAttribute('role', 'button');
+    li.setAttribute('aria-pressed', 'false');
+    var toggleDone = function () {
+      var done = li.classList.toggle('is-done');
+      li.setAttribute('aria-pressed', String(done));
+    };
+    li.addEventListener('click', function (e) {
+      if (window.getSelection && String(window.getSelection())) return; // let people select text
+      if (e.target.closest('a')) return;
+      toggleDone();
+    });
+    li.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleDone(); }
+    });
+  });
+
+  // Keep the screen from dimming while cooking.
+  var wakeButton = document.getElementById('wake-toggle');
+  if (wakeButton && 'wakeLock' in navigator) {
+    var lock = null;
+    var wanted = false;
+    var setWake = function (on) {
+      wakeButton.setAttribute('aria-pressed', String(on));
+      wakeButton.querySelector('span').textContent = on ? 'Screen stays on' : 'Keep screen on';
+    };
+    var requestLock = function () {
+      return navigator.wakeLock.request('screen').then(function (l) {
+        lock = l;
+        setWake(true);
+        lock.addEventListener('release', function () { if (!wanted) setWake(false); });
+      }).catch(function () { wanted = false; setWake(false); });
+    };
+    wakeButton.hidden = false;
+    wakeButton.addEventListener('click', function () {
+      wanted = !wanted;
+      if (wanted) requestLock();
+      else if (lock) { lock.release(); lock = null; setWake(false); }
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (wanted && document.visibilityState === 'visible') requestLock();
+    });
+  }
+
+  var printButton = document.getElementById('print-recipe');
+  if (printButton) printButton.addEventListener('click', function () { window.print(); });
+
   // ---------- Collapsible category sidebar ----------
   var toggle = document.getElementById('sidebar-toggle');
   var KEY = 'cfr-sidebar-collapsed';
@@ -83,6 +147,7 @@
   if (!grid && !catButtons.length) return;
 
   var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll('.card')) : [];
+  var intro = document.getElementById('intro');
   var title = document.getElementById('results-title');
   var count = document.getElementById('results-count');
   var noResults = document.getElementById('no-results');
@@ -132,6 +197,7 @@
       b.setAttribute('aria-pressed', String(active));
     });
 
+    if (intro) intro.hidden = !!(state.query.trim() || state.category !== 'all');
     if (title) title.textContent = categoryName(state.category);
     if (count && cards.length) {
       var q0 = state.query.trim();

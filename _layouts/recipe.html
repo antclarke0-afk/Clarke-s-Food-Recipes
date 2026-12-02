@@ -86,7 +86,30 @@ body_class: page-recipe
     </div>
   </header>
 
-  <article class="recipe-body prose">
-    {{ content }}
-  </article>
+  {%- comment -%} Put the "Ingredients" section in its own column beside everything else. {%- endcomment -%}
+  {%- assign chunks = content | split: '<h2 ' -%}
+  {%- assign ingredients_html = "" -%}
+  {%- assign rest_html = chunks.first -%}
+  {%- for chunk in chunks offset: 1 -%}
+    {%- assign head = chunk | slice: 0, 24 -%}
+    {%- if head contains 'id="ingredients"' -%}
+      {%- capture ingredients_html %}{{ ingredients_html }}<h2 {{ chunk }}{% endcapture -%}
+    {%- else -%}
+      {%- capture rest_html %}{{ rest_html }}<h2 {{ chunk }}{% endcapture -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  <div class="recipe-tools">
+    <button type="button" class="tool-button" id="wake-toggle" aria-pressed="false" hidden>{% include icon.html name="sun" %}<span>Keep screen on</span></button>
+    <button type="button" class="tool-button" id="print-recipe">{% include icon.html name="print" %}<span>Print</span></button>
+  </div>
+
+  {%- if ingredients_html != "" %}
+  <div class="recipe-columns">
+    <aside class="recipe-ingredients prose">{{ ingredients_html }}</aside>
+    <article class="recipe-method prose">{{ rest_html }}</article>
+  </div>
+  {%- else %}
+  <article class="recipe-body prose">{{ content }}</article>
+  {%- endif %}
 </main>
