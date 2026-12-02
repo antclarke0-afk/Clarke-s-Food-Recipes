@@ -5,7 +5,7 @@ description: Oven-baked chicken breasts in a smoky paprika marinade, on rice coo
 main_ingredients: [Chicken breast, Basmati rice, Smoked paprika, Spring onion, Garlic]
 servings: 2
 prep_time: 10 min + marinating
-cook_time: 30 min
+cook_time: 15–18 min
 tags: [chicken, rice, high protein, cutting, meal prep, soy sauce, parsley, lemon]
 
 versions:
@@ -68,11 +68,11 @@ versions:
 1. Mix all the marinade ingredients except the chicken in a decent-sized bowl.
 2. Pierce the chicken breasts all over with a fork, then score them in a cross-hatch about halfway through.
 3. Roll each breast in the marinade until it's completely coated. Leave for at least 20 minutes, or overnight in the fridge.
-4. Heat the oven to 210°C (about gas mark 6–7).
-5. Put the chicken in an oven-proof dish or tray and spoon over any marinade left in the bowl. Cook for 30 minutes, turning the tray round about halfway through.
-6. While the chicken cooks, rinse the rice in a sieve until the water runs clear.
-7. Heat the oil in a pan that has a lid. Fry the garlic and spring onion whites for 1 minute, then stir in the rice for another minute.
-8. Pour in the broth and bring it to the boil. Cover, turn the heat to low and cook for 12 minutes.
+4. Heat the oven to 210°C fan.
+5. Rinse the rice in a sieve until the water runs clear.
+6. Heat the oil in a pan that has a lid. Fry the garlic and spring onion whites for 1 minute, then stir in the rice for another minute.
+7. Pour in the broth and bring it to the boil. Cover, turn the heat to low and cook for 12 minutes.
+8. As soon as the rice is simmering, put the chicken in an oven-proof dish or tray and spoon over any marinade left in the bowl. Cook for 15–18 minutes, turning the tray round about halfway through.
 9. If you're having broccoli, lay the florets on top of the rice for the last 5–6 minutes and put the lid back on so they steam.
 10. Take the pan off the heat and leave it covered for 5 minutes, then fluff the rice with a fork.
 11. Check the chicken is cooked through: 74°C in the thickest part, or no pink inside. Let it rest for 5 minutes.
