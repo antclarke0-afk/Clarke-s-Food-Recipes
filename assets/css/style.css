@@ -277,6 +277,29 @@ a { color: inherit; }
   font-size: 0.95rem;
 }
 
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.sort select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 36px;
+  padding: 0 34px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F5D43' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 14px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.sort select:hover { border-color: var(--basil); }
+
 .card-grid {
   list-style: none;
   margin: 0;
@@ -710,6 +733,50 @@ a { color: inherit; }
 .recipe-ingredients h2 { font-size: 1.5rem; }
 .recipe-ingredients ul li { padding: 7px 0 7px 22px; }
 
+/* Servings slider */
+.servings {
+  margin: 0 0 20px;
+  padding: 14px 16px 12px;
+  border-radius: 14px;
+  background: var(--basil-wash);
+}
+.servings-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.servings-row label { font-weight: 600; font-size: 0.92rem; }
+.servings-row output {
+  font: 400 1.35rem/1 var(--serif);
+  color: var(--basil-ink);
+  font-variant-numeric: tabular-nums;
+}
+.servings-reset {
+  margin-left: auto;
+  padding: 2px 10px;
+  border: 1px solid rgba(47, 93, 67, .3);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--basil-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.servings-reset[hidden] { display: none; }
+.servings input[type="range"] {
+  width: 100%;
+  margin: 10px 0 2px;
+  accent-color: var(--basil);
+  cursor: pointer;
+}
+.servings-note {
+  margin: 6px 0 0 !important;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.is-scaled { background: linear-gradient(transparent 60%, var(--saffron-wash) 60%); }
+
 /* Tick off ingredients as you go */
 .prose ul li.has-tick { padding-left: 0; }
 .prose ul li.has-tick::before { display: none; }
@@ -835,7 +902,7 @@ a { color: inherit; }
 }
 
 @media print {
-  .site-header, .site-footer, .back-link, .recipe-tools, .recipe-photo, .skip-link { display: none !important; }
+  .site-header, .site-footer, .back-link, .recipe-tools, .recipe-photo, .skip-link, .servings input, .servings-reset { display: none !important; }
   body { background: #fff; font-size: 11pt; }
   .recipe { padding: 0; max-width: none; }
   .recipe-head { display: block; margin: 0 0 16px; }

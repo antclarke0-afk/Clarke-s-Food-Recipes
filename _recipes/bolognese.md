@@ -31,7 +31,7 @@ tags: [pasta, spaghetti, ragu, beef, pork, bacon, batch cook, freezer friendly, 
 
 ### Pasta
 
-- 75–100 g dried pasta per person (300–400 g for 4)
+- 300–400 g dried pasta (75–100 g per person)
 - Spaghetti, tagliatelle, rigatoni or penne all work
 
 ## Method

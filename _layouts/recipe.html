@@ -47,7 +47,7 @@ body_class: page-recipe
 
       <dl class="recipe-facts">
         {%- if page.servings %}
-        <div class="recipe-fact"><dt>Serves</dt><dd>{% include icon.html name="serves" %}{{ page.servings }}</dd></div>
+        <div class="recipe-fact"><dt>Serves</dt><dd>{% include icon.html name="serves" %}<span data-serves-label>{{ page.servings }}</span></dd></div>
         {%- endif %}
         {%- assign version_cals = versions | map: "calories" | compact %}
         {%- if version_cals.size > 0 %}
@@ -106,7 +106,25 @@ body_class: page-recipe
 
   {%- if ingredients_html != "" %}
   <div class="recipe-columns">
-    <aside class="recipe-ingredients prose">{{ ingredients_html }}</aside>
+    <aside class="recipe-ingredients prose">
+      {%- assign serves_text = page.servings | append: "" -%}
+      {%- assign base_serves = serves_text | split: "–" | first | split: "-" | first | strip | plus: 0 -%}
+      {%- if base_serves > 0 %}
+      {%- assign max_serves = base_serves | times: 3 -%}
+      {%- if max_serves < 8 %}{% assign max_serves = 8 %}{% endif -%}
+      {%- if max_serves > 20 %}{% assign max_serves = 20 %}{% endif %}
+      <div class="servings">
+        <div class="servings-row">
+          <label for="servings-range">Servings</label>
+          <output id="servings-value" for="servings-range" data-serves-label>{{ page.servings }}</output>
+          <button type="button" class="servings-reset" id="servings-reset" hidden>Reset</button>
+        </div>
+        <input type="range" id="servings-range" min="1" max="{{ max_serves }}" step="1" value="{{ base_serves }}" data-base="{{ base_serves }}" data-label="{{ serves_text | escape }}">
+        <p class="servings-note" id="servings-note" hidden>Ingredient amounts are scaled. Amounts in the method are still for {{ serves_text }}.</p>
+      </div>
+      {%- endif %}
+      {{ ingredients_html }}
+    </aside>
     <article class="recipe-method prose">{{ rest_html }}</article>
   </div>
   {%- else %}

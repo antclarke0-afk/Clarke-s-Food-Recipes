@@ -57,6 +57,16 @@ body_class: page-home
     <div class="catalogue-head">
       <h1 class="catalogue-title" id="results-title">All recipes</h1>
       <p class="catalogue-count" id="results-count" aria-live="polite">{{ recipes.size }} {% if recipes.size == 1 %}recipe{% else %}recipes{% endif %}</p>
+      {%- if recipes.size > 1 %}
+      <div class="sort">
+        <label for="sort">Sort by</label>
+        <select id="sort">
+          <option value="name">Name, A to Z</option>
+          <option value="kcal-asc">Calories per portion, lowest first</option>
+          <option value="kcal-desc">Calories per portion, highest first</option>
+        </select>
+      </div>
+      {%- endif %}
     </div>
 
     {%- if recipes.size > 0 %}
