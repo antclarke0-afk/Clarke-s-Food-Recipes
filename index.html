@@ -1,0 +1,67 @@
+---
+layout: default
+body_class: page-home
+---
+{%- assign recipes = site.recipes | sort: "title" -%}
+{%- assign used = site.recipes | map: "category" | compact | uniq -%}
+{%- assign categories = site.data.categories -%}
+{%- for c in used -%}
+  {%- unless categories contains c -%}
+    {%- assign extra = c | split: "|~|" -%}
+    {%- assign categories = categories | concat: extra -%}
+  {%- endunless -%}
+{%- endfor -%}
+
+<div class="shell">
+  <aside class="sidebar" aria-labelledby="categories-heading">
+    <div class="sidebar-inner">
+    <div class="sidebar-head">
+      <h2 id="categories-heading" class="sidebar-title">Categories</h2>
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="category-list" aria-label="Hide categories">
+        {% include icon.html name="chevron" %}
+      </button>
+    </div>
+    <ul class="category-list" id="category-list">
+      <li>
+        <button class="category is-active" type="button" data-filter="all" data-name="All recipes" aria-pressed="true">
+          <span>All recipes</span><span class="count">{{ site.recipes.size }}</span>
+        </button>
+      </li>
+      {%- for c in categories %}
+      {%- assign n = site.recipes | where: "category", c | size %}
+      <li>
+        <button class="category{% if n == 0 %} is-empty{% endif %}" type="button" data-filter="{{ c | slugify }}" data-name="{{ c | escape }}" aria-pressed="false">
+          <span>{{ c }}</span><span class="count">{{ n }}</span>
+        </button>
+      </li>
+      {%- endfor %}
+    </ul>
+    </div>
+  </aside>
+
+  <main id="main" class="catalogue">
+    <div class="catalogue-head">
+      <h1 class="catalogue-title" id="results-title">All recipes</h1>
+      <p class="catalogue-count" id="results-count" aria-live="polite">{{ recipes.size }} {% if recipes.size == 1 %}recipe{% else %}recipes{% endif %}</p>
+    </div>
+
+    {%- if recipes.size > 0 %}
+    <ul class="card-grid" id="card-grid">
+      {%- for r in recipes %}
+      {% include recipe-card.html recipe=r %}
+      {%- endfor %}
+    </ul>
+    <div class="empty" id="no-results" hidden>
+      <p class="empty-title" id="no-results-text">No recipes match your search.</p>
+      <p>Try a single ingredient, like “chicken”, or pick a different category.</p>
+      <button class="button" type="button" id="clear-filters">Show all recipes</button>
+    </div>
+    {%- else %}
+    <div class="empty empty-start">
+      {% include icon.html name="plate" %}
+      <p class="empty-title">No recipes yet</p>
+      <p>Add a recipe file to the <code>_recipes</code> folder on GitHub and it will appear here about a minute later.</p>
+    </div>
+    {%- endif %}
+  </main>
+</div>

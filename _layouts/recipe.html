@@ -1,0 +1,46 @@
+---
+layout: default
+body_class: page-recipe
+---
+<main id="main" class="recipe">
+  <a class="back-link" href="{{ '/' | relative_url }}">{% include icon.html name="back" %}All recipes</a>
+
+  <header class="recipe-head">
+    <div class="recipe-photo">{% include recipe-image.html recipe=page loading="eager" %}</div>
+    <div class="recipe-intro">
+      {%- if page.category %}
+      <a class="recipe-category" href="{{ '/' | relative_url }}?category={{ page.category | slugify }}">{{ page.category }}</a>
+      {%- endif %}
+      <h1 class="recipe-title">{{ page.title }}</h1>
+      {%- if page.description %}<p class="recipe-lede">{{ page.description }}</p>{% endif %}
+
+      <dl class="recipe-facts">
+        {%- if page.servings %}
+        <div class="recipe-fact"><dt>Serves</dt><dd>{% include icon.html name="serves" %}{{ page.servings }}</dd></div>
+        {%- endif %}
+        {%- if page.calories %}
+        <div class="recipe-fact"><dt>Per serving</dt><dd>{% include icon.html name="flame" %}{{ page.calories }} kcal <small>estimated</small></dd></div>
+        {%- endif %}
+        {%- if page.prep_time %}
+        <div class="recipe-fact"><dt>Prep</dt><dd>{% include icon.html name="clock" %}{{ page.prep_time }}</dd></div>
+        {%- endif %}
+        {%- if page.cook_time %}
+        <div class="recipe-fact"><dt>Cook</dt><dd>{% include icon.html name="clock" %}{{ page.cook_time }}</dd></div>
+        {%- endif %}
+      </dl>
+
+      {%- if page.main_ingredients %}
+      <div class="recipe-main">
+        <h2 class="recipe-main-title">Main ingredients</h2>
+        <ul class="chips">
+          {%- for i in page.main_ingredients %}<li>{{ i }}</li>{% endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+    </div>
+  </header>
+
+  <article class="recipe-body prose">
+    {{ content }}
+  </article>
+</main>

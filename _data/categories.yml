@@ -1,0 +1,14 @@
+# The categories shown in the sidebar, in this order.
+# A recipe's "category" should match one of these names.
+# Any category used by a recipe but missing here is added to the end automatically.
+- Breakfast
+- Lunch
+- Dinner
+- Soups
+- Salads
+- Sides
+- Baking
+- Desserts
+- Snacks
+- Drinks
+- Sauces

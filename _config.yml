@@ -1,0 +1,28 @@
+title: Clarke's Food Recipes
+description: A collection of favourite recipes from the Clarke kitchen.
+lang: en-GB
+
+# The site lives at https://antclarke0-afk.github.io/Clarke-s-Food-Recipes/
+url: "https://antclarke0-afk.github.io"
+baseurl: "/Clarke-s-Food-Recipes"
+
+markdown: kramdown
+
+collections:
+  recipes:
+    output: true
+    permalink: /recipes/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: recipes
+    values:
+      layout: recipe
+
+exclude:
+  - README.md
+  - RECIPE-TEMPLATE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
