@@ -1,8 +1,17 @@
 {%- assign r = include.recipe -%}
+{%- assign drawing = r.illustration | default: r.category | default: "default" | slugify -%}
+{%- case drawing -%}
+  {%- when "pasta", "sauces" -%}{%- assign auto_tint = "tomato" -%}
+  {%- when "one-pan", "soups", "breakfast", "baking" -%}{%- assign auto_tint = "saffron" -%}
+  {%- when "rice-bowl", "drinks" -%}{%- assign auto_tint = "celadon" -%}
+  {%- when "salads", "sides", "snacks", "lunch" -%}{%- assign auto_tint = "pistachio" -%}
+  {%- when "desserts" -%}{%- assign auto_tint = "rose" -%}
+  {%- else -%}{%- assign auto_tint = "sage" -%}
+{%- endcase -%}
+{%- assign tint = r.tint | default: auto_tint -%}
 {%- if r.image -%}
   {%- if r.image contains "://" -%}{%- assign src = r.image -%}{%- else -%}{%- assign src = r.image | relative_url -%}{%- endif -%}
   <img src="{{ src }}" alt="{{ r.image_alt | default: r.title }}" loading="{{ include.loading | default: 'lazy' }}" decoding="async">
 {%- else -%}
-  {%- assign drawing = r.illustration | default: r.category -%}
-  <div class="photo-placeholder tint-{{ r.category | slugify | default: 'default' }}">{% include illustration.html name=drawing %}</div>
+  <div class="photo-placeholder tint-{{ tint }}">{% include illustration.html name=drawing %}</div>
 {%- endif -%}

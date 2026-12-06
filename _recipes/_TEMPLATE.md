@@ -20,6 +20,10 @@ image: /images/recipes/chicken-tikka-masala.jpg
 # desserts, snacks, drinks, sauces
 # illustration: rice-bowl
 
+# Optional: background colour behind the drawing. Picked from the drawing if left out.
+# Choices: sage, saffron, tomato, celadon, pistachio, rose
+# tint: saffron
+
 # One short sentence, shown under the title on the recipe page (optional)
 description: A rich, mildly spiced curry that's even better the next day.
 
